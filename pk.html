@@ -1,0 +1,100 @@
+data:text/html,<html><head>
+<title>DEVIL KING</title>
+<meta name=viewport content=width=device-width,initial-scale=1>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#0f0;font-family:monospace;overflow:hidden}
+.center{display:flex;align-items:center;justify-content:center;height:100%;text-align:center}
+.btn{border:1px solid #0f0;padding:14px 20px;background:#000;color:#0f0;font-size:18px}
+.btn:hover{background:#0f0;color:#000}
+.log{white-space:pre-line;font-size:13px;padding:10px}
+.scan{position:absolute;left:0;right:0;height:2px;background:#0f0;animation:scan 1s linear infinite}
+@keyframes scan{from{top:-5%}to{top:105%}}
+.glitch{font-size:34px;animation:g .45s infinite}
+@keyframes g{20%{text-shadow:3px 0 red}40%{text-shadow:-3px 0 cyan}}
+.flash{animation:flash .3s infinite}
+@keyframes flash{50%{background:#400}}
+.shake{animation:shake .12s infinite}
+@keyframes shake{25%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+.binary{position:absolute;top:0;left:0;right:0;bottom:0;font-size:12px;opacity:.25;pointer-events:none}
+.bar{width:260px;border:1px solid #0f0;margin:10px auto}
+.fill{height:14px;background:#0f0;width:0%}
+.red{color:#f00}
+.small{opacity:.7}
+</style>
+</head>
+
+<body onclick="document.documentElement.requestFullscreen?.()">
+<div id=app class=center></div>
+<div id=b class=binary></div>
+
+<script>
+let app=document.getElementById("app");
+let bin=document.getElementById("b");
+let NAME="";
+
+function startScreen(){
+ app.innerHTML="<div><h1 class='glitch'>DEVIL KING</h1><p class=small>System access required</p><button class=btn onclick='askName()'>CLICK ME</button></div>";
+}
+
+function askName(){
+ app.innerHTML="<div><p>Verifying user…</p></div>";
+ setTimeout(()=>{
+  NAME=prompt("Enter device owner name")||"UNKNOWN";
+  binaryRain();
+  codePhase();
+ },700);
+}
+
+function binaryRain(){
+ setInterval(()=>{
+  let s="";
+  for(let i=0;i<80;i++) s+=Math.random()>0.5?"1":"0";
+  bin.textContent=s+"\\n"+bin.textContent.slice(0,1000);
+ },120);
+}
+
+function codePhase(){
+ app.innerHTML="<div class=log id=l></div>";
+ let l=document.getElementById("l");
+ let code=[
+  "init_session();",
+  "load_exploit();",
+  "bypass_security();",
+  "grant_root();",
+  "scan_device('"+NAME+"');",
+  "sync_data();",
+  "prepare_payload();"
+ ];
+ let i=0;
+ let t=setInterval(()=>{
+  l.textContent+=code[i++]+"\\n";
+  if(i>=code.length){clearInterval(t);downloadPhase();}
+ },450);
+}
+
+function downloadPhase(){
+ app.innerHTML="<div><p>Downloading data…</p><div class=bar><div id=f class=fill></div></div><p id=p>0%</p></div>";
+ let f=document.getElementById("f");
+ let p=document.getElementById("p");
+ let x=0;
+ let t=setInterval(()=>{
+  x+=Math.floor(Math.random()*7)+3;
+  if(x>100)x=100;
+  f.style.width=x+"%";
+  p.textContent=x+"%";
+  if(x>=100){clearInterval(t);hackPhase();}
+ },400);
+}
+
+function hackPhase(){
+ document.body.classList.add("flash","shake");
+ app.innerHTML="<div class=scan></div><div><h1 class='glitch red'>DEVICE HACKED</h1><p>"+NAME+" — admin control active</p></div>";
+ setTimeout(()=>{
+  document.body.className="";
+  app.innerHTML="<div><h1 style='color:yellow'>😂 PRANK 😂</h1><p>"+NAME+", your phone is SAFE.</p><p class=small>— DEVIL KING</p></div>";
+ },7000);
+}
+
+startScreen();
+</script>
+</body></html>
